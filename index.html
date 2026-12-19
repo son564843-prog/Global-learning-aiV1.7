@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E53935" />
+  <title>GLOBAL LEARNING AI — 中文智能教学</title>
+  <style>
+    :root {
+      --red: #E53935;
+      --red-dark: #c62828;
+      --green: #8BC34A;
+      --green-dark: #558b2f;
+      --gold: #FFD966;
+      --cream: #FFFDF7;
+      --text: #292929;
+      --muted: #5c5c5c;
+      --white: #FFFFFF;
+      --border: #eadfc8;
+      --danger: #b42318;
+      --shadow: 0 3px 12px rgba(41, 41, 41, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 92px;
+    }
+
+    .app-header {
+      background: var(--red);
+      color: var(--white);
+      padding: 11px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--gold); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge-ver {
+      font-size: 11px;
+      background: rgba(255, 253, 247, 0.2);
+      color: var(--cream);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-highlight {
+      border: 2px solid var(--red);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+    }
+    .card-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--red); display: flex; align-items: center; gap: 8px; }
+    .card-desc { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #dfd3ba;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.14);
+    }
+    textarea { min-height: 104px; resize: vertical; }
+    textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, "Noto Sans SC", monospace; font-size: 12.5px; min-height: 170px; }
+
+    .page-target-box {
+      background: #fff6f5;
+      border: 1.5px dashed var(--red);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    @media (min-width: 640px) { .btn-row { display: flex; flex-wrap: wrap; } }
+    .btn-span-2 { grid-column: 1 / -1; }
+
+    button, .btn-link {
+      border: none; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; min-height: 44px;
+    }
+    .btn-primary { background: var(--red); color: var(--white); }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-green { background: var(--green); color: var(--text); }
+    .btn-gold { background: var(--gold); color: var(--text); }
+    .btn-outline { background: var(--white); color: var(--red); border: 1.5px solid var(--red); }
+    .btn-danger { background: #fee4e2; color: var(--danger); border: 1px solid #fecdca; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; min-height: 36px; }
+
+    .pill-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+    .pill-tab { background: #f3ead8; color: var(--text); padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 800; min-height: 42px; }
+    .pill-tab.active { background: var(--red); color: var(--white); }
+
+    .notice { background: #fff4cf; border-left: 4px solid var(--gold); padding: 10px 12px; border-radius: 8px; font-size: 12.5px; margin: 8px 0 12px; }
+    .notice.warn { background: #fef3f2; border-left-color: var(--red); color: #7a271a; }
+    .notice.ok { background: #eef7e3; border-left-color: var(--green-dark); color: #2d4e12; }
+
+    .sample-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sample-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: var(--cream);
+      position: relative;
+    }
+    .sample-item img { width: 100%; height: 88px; object-fit: cover; border-radius: 7px; display: block; }
+    .sample-name { font-size: 11px; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sample-swatch { font-size: 10.5px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+    .swatch-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); display: inline-block; }
+    .sample-del {
+      position: absolute; top: 9px; right: 9px;
+      min-height: 26px; padding: 2px 7px; font-size: 11px;
+      background: rgba(41,41,41,0.82); color: #fff; border-radius: 999px;
+    }
+
+    .list-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fffdf9; }
+    .item-title { font-weight: 800; font-size: 14.5px; color: var(--red); }
+    .item-meta { font-size: 12px; color: var(--muted); word-break: break-word; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--white);
+      border-top: 2px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      z-index: 60; padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn { background: transparent; color: var(--muted); border-radius: 0; padding: 8px 4px; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 700; min-height: 60px; }
+    .nav-btn.active { color: var(--red); font-weight: 800; background: #fff6f5; }
+
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--text); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 100;
+      max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--white); border-radius: var(--radius); padding: 16px; width: 100%; max-width: 420px; }
+
+    .pdf-preview { border: 1px solid #dfd3ba; background: #fff; padding: 12px; border-radius: 10px; }
+
+    #printArea { display: none; }
+    .pdf-page {
+      page-break-after: always;
+      break-after: page;
+      min-height: 256mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--text);
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      border: 1px solid #e7dcc7;
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .pdf-page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+    .pdf-cover {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      border: 2px solid var(--red); background: var(--cream); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;
+      break-inside: avoid;
+    }
+    .pdf-hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 12px; break-inside: avoid; }
+    .pdf-scene-box { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--cream); text-align: center; }
+    .pdf-scene-box svg { width: 100%; height: auto; max-height: 155px; display: block; margin: 0 auto; }
+    .pdf-sec-title { font-size: 14px; font-weight: 800; color: var(--red); border-left: 4px solid var(--green); padding-left: 8px; margin: 10px 0 8px; break-after: avoid; }
+    .vocab-focus-card { border: 2px solid var(--border); border-radius: 12px; padding: 14px; background: var(--cream); margin-bottom: 10px; break-inside: avoid; }
+    .hanzi-big { font-size: 36px; font-weight: 800; color: var(--red); line-height: 1.2; }
+    .pinyin-txt { font-size: 16px; font-weight: 800; color: var(--green-dark); margin-top: 2px; }
+    .meaning-txt { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 4px; }
+    .obj-pill { font-size: 12px; background: #eef7e3; color: var(--green-dark); border-radius: 8px; padding: 6px 10px; font-weight: 700; margin-bottom: 8px; }
+    .img-prompt-box { font-size: 11.5px; background: #fffdf7; border: 1px dashed #d5c7b2; border-radius: 8px; padding: 8px 10px; color: var(--muted); margin-top: 8px; }
+    .pdf-body-text { white-space: pre-wrap; font-size: 13px; line-height: 1.65; background: #fff; border: 1px solid #ece3d5; border-radius: 10px; padding: 12px; }
+    .pdf-footer { margin-top: 14px; padding-top: 7px; border-top: 1px solid #d5c7b2; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .app-header, .bottom-nav, .no-print, .toast, .modal-backdrop, .container { display: none !important; }
+      #printArea { display: block !important; }
+      .pdf-page { border: none; padding: 0; margin: 0; min-height: 256mm; }
+      @page { size: A4 portrait; margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-label="GLOBAL LEARNING AI Logo">
+          <rect width="64" height="64" rx="14" fill="#FFFDF7"/>
+          <circle cx="32" cy="32" r="21" stroke="#E53935" stroke-width="4"/>
+          <path d="M12 32H52" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="32" cy="32" rx="10" ry="21" stroke="#8BC34A" stroke-width="3"/>
+          <circle cx="48" cy="16" r="6" fill="#FFD966"/>
+        </svg>
+        <div style="min-width:0;">
+          <div class="brand-title">GLOBAL LEARNING AI</div>
+          <div class="brand-sub">中文智能教学 • Smart Teaching. Meaningful Learning.</div>
+        </div>
+      </div>
+      <span class="badge-ver">v1.6 Visual</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="sec-create" class="section active">
+      <div class="pill-tabs no-print">
+        <button class="pill-tab active" data-sub="sub-form">1. Cấu hình & Prompt</button>
+        <button class="pill-tab" data-sub="sub-editor">2. Soạn & Xem PDF</button>
+        <button class="pill-tab" data-sub="sub-consult">3. Tư vấn & Báo cáo</button>
+      </div>
+
+      <div id="sub-form" class="sub-pane">
+        <div class="card card-highlight">
+          <h2 class="card-title">📐 Thông tin giáo trình & Liên tưởng trực quan</h2>
+          <div class="grid-3">
+            <div><label for="classCode">Mã lớp *</label><input id="classCode" value="CN-SPRING-05" /></div>
+            <div>
+              <label for="docType">Loại tài liệu</label>
+              <select id="docType">
+                <option value="Giáo án dạy thử">Giáo án dạy thử</option>
+                <option value="Giáo trình chính thức">Giáo trình chính thức</option>
+              </select>
+            </div>
+            <div>
+              <label for="durationPreset">Thời lượng</label>
+              <select id="durationPreset" onchange="syncDurationInput()">
+                <option value="30" selected>30 phút</option>
+                <option value="45">45 phút</option>
+                <option value="60">60 phút</option>
+                <option value="90">90 phút</option>
+                <option value="custom">Tự nhập</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:10px;">
+            <div class="page-target-box">
+              <label for="targetPages" style="color:var(--red);">📄 SỐ TRANG MONG MUỐN</label>
+              <input id="targetPages" type="number" min="1" max="100" value="5" />
+            </div>
+            <div><label for="customDuration">Phút thực tế</label><input id="customDuration" type="number" min="10" max="240" value="30" /></div>
+            <div>
+              <label for="visualStyle">Phong cách hình ảnh</label>
+              <select id="visualStyle">
+                <option value="Minh họa liên tưởng ghi nhớ tươi sáng" selected>Liên tưởng ghi nhớ tươi sáng</option>
+                <option value="3D nhân vật dễ thương">3D nhân vật dễ thương</option>
+                <option value="Hoạt hình giáo dục">Hoạt hình giáo dục</option>
+                <option value="Tranh minh họa điện ảnh">Tranh minh họa điện ảnh</option>
+                <option value="Ảnh chân thực đời sống">Ảnh chân thực đời sống</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div><label for="studentAudience">Độ tuổi & đối tượng học viên</label><input id="studentAudience" value="Người mới bắt đầu, người lớn" /></div>
+            <div>
+              <label for="studentLevel">Trình độ tiếng Trung</label>
+              <select id="studentLevel">
+                <option selected>Chưa biết gì (Zero)</option>
+                <option>HSK 1 - Sơ cấp</option>
+                <option>HSK 2 - Cơ bản</option>
+                <option>HSK 3 - Trung cấp</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div><label for="goal">Chủ đề & mục tiêu học tập</label><input id="goal" value="Mùa xuân & từ vựng cơ bản (春, 煮, 花)" /></div>
+            <div><label for="naturalPrompt">Yêu cầu bổ sung</label><input id="naturalPrompt" placeholder="VD: Mỗi trang 1 ý rõ ràng, dễ ghi nhớ" /></div>
+          </div>
+
+          <div class="card" style="margin-top:12px;margin-bottom:0;background:#fffdf9;">
+            <h3 class="card-title">📷 ẢNH MẪU THAM KHẢO PHONG CÁCH (KHÔNG CHÈN NGUYÊN VÀO TRANG)</h3>
+            <p class="card-desc">Tải ảnh mẫu để xem trước, xóa và lấy mã màu trung bình tham chiếu. <strong>Giới hạn thực tế:</strong> chưa có API Vision/Image nên hệ thống không tự nhận đã phân tích ngữ cảnh ảnh hay tạo ảnh AI mới; mỗi trang sẽ sinh <em>prompt ảnh riêng</em> để bạn dùng với công cụ AI bên ngoài.</p>
+            <input id="sampleImagesInput" type="file" accept="image/*" multiple onchange="handleSampleImages(event)" />
+            <div id="sampleGallery" class="sample-gallery"></div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary btn-span-2" onclick="generatePrompt()">⚡ TẠO PROMPT GIÁO TRÌNH & PROMPT ẢNH TỪNG TRANG</button>
+            <button class="btn-green" onclick="loadSpring5Demo()">🌸 Nạp bài thử 5 trang (Mùa xuân)</button>
+            <button class="btn-outline" onclick="goToEditorPane()">📥 SOẠN & XEM PDF</button>
+            <button class="btn-outline" onclick="copyText('promptOutput', 'Đã sao chép prompt!')">📋 Sao chép</button>
+            <button class="btn-danger" onclick="clearForm()">↻ TẠO LẠI</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🤖 Yêu cầu AI (kèm yêu cầu tạo ảnh riêng cho từng trang)</h3>
+          <textarea id="promptOutput" class="mono" placeholder="Prompt sẽ xuất hiện tại đây..."></textarea>
+        </div>
+      </div>
+
+      <div id="sub-editor" class="sub-pane" style="display:none;">
+        <div class="card">
+          <h2 class="card-title">📄 Soạn giáo trình & Kiểm tra từng trang trước khi xuất PDF</h2>
+          <div id="pageAuditBanner" class="notice warn">Chưa có nội dung trang hợp lệ.</div>
+
+          <div class="grid-2">
+            <div><label for="lessonTitle">Tiêu đề giáo trình</label><input id="lessonTitle" value="Mùa xuân & Từ vựng cơ bản (5 trang)" /></div>
+            <div>
+              <label for="pdfMode">Loại tài liệu PDF</label>
+              <select id="pdfMode" onchange="renderPdfPreview()">
+                <option value="teacher">Tài liệu GIÁO VIÊN (lời thoại [GV], đáp án)</option>
+                <option value="student">Tài liệu HỌC VIÊN (ẩn [GV], học phí)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div><label for="previewPageNum">Số trang mong muốn</label><input id="previewPageNum" type="number" min="1" max="100" value="5" onchange="syncPageFromEditor(); renderPdfPreview();" /></div>
+            <div><label for="batchRange">Nhãn nhóm trang (VD: 1–5 hoặc 11–20)</label><input id="batchRange" value="Trang 1–5" /></div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <label for="teacherContent">Dữ liệu từng trang (JSON mảng trang hoặc tách ---TRANG---)</label>
+            <textarea id="teacherContent" class="mono" oninput="renderPdfPreview()"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-outline" onclick="loadSpring5Demo()">🌸 Nạp bài thử 5 trang</button>
+            <button class="btn-outline" onclick="buildCurriculumDraft()">🧩 Dựng đủ N trang (không lặp 1 ảnh)</button>
+            <button class="btn-primary" onclick="saveLesson()">💾 LƯU GIÁO TRÌNH</button>
+            <button class="btn-gold btn-span-2" onclick="exportPDF()">🖨️ KIỂM TRA & XUẤT PDF A4</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">👁️ Xem trước từng trang (mỗi trang 1 mục tiêu & minh họa riêng)</h3>
+          <div id="livePreviewMeta" class="item-meta" style="margin-bottom:8px;"></div>
+          <div id="livePreviewBox" class="pdf-preview" style="max-height:580px;overflow:auto;"></div>
+        </div>
+      </div>
+
+      <div id="sub-consult" class="sub-pane" style="display:none;">
+        <div class="card">
+          <h2 class="card-title">💬 Kịch bản tư vấn</h2>
+          <select id="objectionSelect" onchange="renderObjection()">
+            <option value="think">Cần suy nghĩ thêm</option>
+            <option value="talent">Lo không có năng khiếu</option>
+            <option value="busy">Bận công việc</option>
+            <option value="time">Thời gian cần học</option>
+            <option value="fee">Hỏi học phí</option>
+            <option value="notready">Chưa sẵn sàng</option>
+          </select>
+          <div id="objectionBox" class="pdf-preview" style="margin-top:10px;white-space:pre-wrap;"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">📊 Báo cáo trung tâm</h2>
+          <div class="grid-2">
+            <div><label for="repClass">Mã lớp</label><input id="repClass" /></div>
+            <div><label for="repInterest">Mức độ quan tâm</label><select id="repInterest"><option>Cao</option><option>Trung bình</option><option>Thấp</option></select></div>
+          </div>
+          <div style="margin-top:10px;"><label for="repObs">Quan sát thực tế</label><textarea id="repObs"></textarea></div>
+          <div style="margin-top:10px;"><label for="repNext">Đề xuất tiếp theo</label><textarea id="repNext"></textarea></div>
+          <div class="btn-row"><button class="btn-green btn-span-2" onclick="copyCenterReport()">📋 SAO CHÉP BÁO CÁO</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-classes" class="section">
+      <div class="card">
+        <h2 class="card-title">🎥 Quản lý link Google Meet</h2>
+        <div class="grid-2">
+          <div><label for="meetClassCode">Mã lớp</label><input id="meetClassCode" placeholder="VD: CN-T01" /></div>
+          <div><label for="meetNote">Ghi chú</label><input id="meetNote" placeholder="VD: Tối 3-5-7" /></div>
+        </div>
+        <div style="margin-top:10px;"><label for="meetInput">Link hoặc tin nhắn Meet *</label><textarea id="meetInput" style="min-height:76px;"></textarea></div>
+        <div class="btn-row"><button class="btn-primary btn-span-2" onclick="saveMeetLink(false)">💾 LƯU LINK MEET</button></div>
+      </div>
+      <div class="card"><h3 class="card-title">📋 Lớp đã lưu</h3><div id="meetList"></div></div>
+    </section>
+
+    <section id="sec-saved" class="section">
+      <div class="card">
+        <h2 class="card-title">📚 Giáo trình đã lưu</h2>
+        <input id="searchLesson" placeholder="🔍 Tìm theo mã lớp, tiêu đề..." oninput="renderLessons()" />
+        <div id="lessonList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section id="sec-account" class="section">
+      <div class="card">
+        <h2 class="card-title">⚙️ Lưu trữ & Sao lưu</h2>
+        <p class="card-desc" id="storageStatus">Đang khởi tạo...</p>
+        <div class="notice"><strong>Minh bạch kỹ thuật:</strong> Bản hiện tại chạy offline trên trình duyệt. Để tự động phân tích ảnh mẫu bằng Vision và sinh ảnh AI mới cho từng trang, cần nối API bên ngoài.</div>
+        <div class="btn-row">
+          <button class="btn-green" onclick="backupData()">⬇️ Sao lưu</button>
+          <button class="btn-outline" onclick="document.getElementById('restoreFile').click()">⬆️ Khôi phục</button>
+          <input id="restoreFile" type="file" accept=".json" style="display:none" onchange="restoreData(event)" />
+          <button class="btn-danger btn-span-2" onclick="clearAllData()">🗑️ Xóa dữ liệu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="printArea"></div>
+
+  <div id="classPickerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="card-title">Chọn lớp cho link Google Meet</h3>
+      <select id="pickerSelect" style="margin-bottom:10px;"></select>
+      <input id="pickerCustomCode" placeholder="Hoặc nhập mã lớp mới" />
+      <div class="btn-row">
+        <button class="btn-primary" onclick="confirmPickerClass()">Xác nhận</button>
+        <button class="btn-outline" onclick="closePickerModal()">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="sec-create" onclick="switchTab(this)"><span>📝</span><span>Tạo giáo trình</span></button>
+    <button class="nav-btn" data-target="sec-classes" onclick="switchTab(this)"><span>🎥</span><span>Lớp học</span></button>
+    <button class="nav-btn" data-target="sec-saved" onclick="switchTab(this)"><span>📚</span><span>Đã lưu</span></button>
+    <button class="nav-btn" data-target="sec-account" onclick="switchTab(this)"><span>👤</span><span>Tài khoản</span></button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DB_NAME = 'GlobalLearningAI_DB';
+    const STORE_LESSONS = 'lessons';
+    const STORE_MEETS = 'meets';
+    let dbInstance = null, cacheLessons = [], cacheMeets = [], editingLessonId = null, pendingMeetUrl = null;
+    let sampleImages = [];
+
+    const VOCAB_BANK = [
+      ['春', 'chūn', 'mùa xuân', '春天来了。(Chūntiān láile.) — Mùa xuân đến rồi.', 'Nụ hoa đào nở rộ dưới nắng vàng ấm áp'],
+      ['煮', 'zhǔ', 'nấu / luộc', '妈妈在煮饭。(Māma zài zhǔ fàn.) — Mẹ đang nấu cơm.', 'Nồi đất bốc hơi nước nghi ngút trên bếp'],
+      ['花', 'huā', 'hoa', '这朵花很美。(Zhè duǒ huā hěn měi.) — Bông hoa này rất đẹp.', 'Vườn hoa rực rỡ sắc đỏ tươi và vàng nhạt'],
+      ['茶', 'chá', 'trà', '喝一杯茶。(Hē yī bēi chá.) — Uống một tách trà.', 'Tách trà xanh tỏa hương bên khung cửa sổ'],
+      ['吃', 'chī', 'ăn', '我们去吃饭。(Wǒmen qù chī fàn.) — Chúng ta đi ăn cơm.', 'Bữa cơm gia đình ấm cúng với đũa và bát'],
+      ['水', 'shuǐ', 'nước', '请给我水。(Qǐng gěi wǒ shuǐ.) — Làm ơn cho tôi nước.', 'Ly nước trong veo có gợn sóng nhẹ'],
+      ['走', 'zǒu', 'đi / bước', '我们走吧。(Wǒmen zǒu ba.) — Đi thôi nào.', 'Dấu chân bước trên con đường lát đá'],
+      ['看', 'kàn', 'nhìn / xem', '你看那个！(Nǐ kàn nàge!) — Bạn nhìn kìa!', 'Đôi mắt hướng về khung cảnh phía xa'],
+      ['说', 'shuō', 'nói', '请慢一点说。(Qǐng màn yìdiǎn shuō.) — Nói chậm lại giúp tôi.', 'Bong bóng hội thoại song ngữ thân thiện'],
+      ['好', 'hǎo', 'tốt / đẹp', '今天天气很好。(Jīntiān tiānqì hěn hǎo.) — Hôm nay thời tiết rất đẹp.', 'Biểu tượng đồng ý vui vẻ dưới bầu trời xanh']
+    ];
+
+    const StorageRepo = {
+      async init() {
+        try {
+          dbInstance = await new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE_LESSONS)) db.createObjectStore(STORE_LESSONS, { keyPath: 'id' });
+              if (!db.objectStoreNames.contains(STORE_MEETS)) db.createObjectStore(STORE_MEETS, { keyPath: 'code' });
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          cacheLessons = await this.readAll(STORE_LESSONS);
+          cacheMeets = await this.readAll(STORE_MEETS);
+          document.getElementById('storageStatus').textContent = 'IndexedDB sẵn sàng (bảo toàn dữ liệu cũ).';
+        } catch {
+          cacheLessons = JSON.parse(localStorage.getItem('glai_lessons_v1') || '[]');
+          cacheMeets = JSON.parse(localStorage.getItem('glai_meets_v1') || '[]');
+          document.getElementById('storageStatus').textContent = 'Đang dùng localStorage dự phòng.';
+        }
+      },
+      readAll(store) {
+        if (!dbInstance) return Promise.resolve([]);
+        return new Promise((resolve, reject) => {
+          const tx = dbInstance.transaction(store, 'readonly');
+          const req = tx.objectStore(store).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async put(store, item) {
+        if (dbInstance) {
+          await new Promise((resolve, reject) => {
+            const tx = dbInstance.transaction(store, 'readwrite');
+            tx.objectStore(store).put(item);
+            tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+          });
+        }
+        if (store === STORE_LESSONS) {
+          const i = cacheLessons.findIndex(x => x.id === item.id);
+          if (i >= 0) cacheLessons[i] = item; else cacheLessons.unshift(item);
+          localStorage.setItem('glai_lessons_v1', JSON.stringify(cacheLessons));
+        } else {
+          const i = cacheMeets.findIndex(x => x.code === item.code);
+          if (i >= 0) cacheMeets[i] = item; else cacheMeets.unshift(item);
+          localStorage.setItem('glai_meets_v1', JSON.stringify(cacheMeets));
+        }
+      },
+      async remove(store, key) {
+        if (dbInstance) {
+          await new Promise((resolve, reject) => {
+            const tx = dbInstance.transaction(store, 'readwrite');
+            tx.objectStore(store).delete(key);
+            tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+          });
+        }
+        if (store === STORE_LESSONS) { cacheLessons = cacheLessons.filter(x => x.id !== key); localStorage.setItem('glai_lessons_v1', JSON.stringify(cacheLessons)); }
+        else { cacheMeets = cacheMeets.filter(x => x.code !== key); localStorage.setItem('glai_meets_v1', JSON.stringify(cacheMeets)); }
+      },
+      async clearAll() {
+        if (dbInstance) {
+          for (const s of [STORE_LESSONS, STORE_MEETS]) {
+            await new Promise((resolve, reject) => {
+              const tx = dbInstance.transaction(s, 'readwrite');
+              tx.objectStore(s).clear();
+              tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+            });
+          }
+        }
+        cacheLessons = []; cacheMeets = [];
+        localStorage.removeItem('glai_lessons_v1'); localStorage.removeItem('glai_meets_v1');
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function switchTab(btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(btn.dataset.target).classList.add('active');
+      if (btn.dataset.target === 'sec-saved') renderLessons();
+      if (btn.dataset.target === 'sec-classes') renderMeets();
+    }
+
+    function setSubPane(subId) {
+      document.querySelectorAll('.pill-tab').forEach(t => t.classList.toggle('active', t.dataset.sub === subId));
+      document.querySelectorAll('.sub-pane').forEach(p => p.style.display = p.id === subId ? 'block' : 'none');
+      if (subId === 'sub-editor') renderPdfPreview();
+    }
+    document.querySelectorAll('.pill-tab').forEach(tab => tab.addEventListener('click', () => setSubPane(tab.dataset.sub)));
+    function goToEditorPane() { setSubPane('sub-editor'); }
+
+    function syncDurationInput() {
+      const v = document.getElementById('durationPreset').value;
+      if (v !== 'custom') document.getElementById('customDuration').value = v;
+    }
+    function syncPageFromEditor() {
+      const n = Math.max(1, parseInt(document.getElementById('previewPageNum').value || '5', 10));
+      document.getElementById('targetPages').value = n;
+    }
+
+    function extractDominantHex(dataUrl) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+            const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 16, 16);
+            const d = ctx.getImageData(0, 0, 16, 16).data;
+            let r = 0, g = 0, b = 0, n = 0;
+            for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i+1]; b += d[i+2]; n++; }
+            resolve('#' + [r, g, b].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join('').toUpperCase());
+          } catch { resolve('#E53935'); }
+        };
+        img.onerror = () => resolve('#E53935');
+        img.src = dataUrl;
+      });
+    }
+
+    function handleSampleImages(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const hex = await extractDominantHex(reader.result);
+          sampleImages.push({ id: 'IMG_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: file.name, hex, dataUrl: reader.result });
+          renderSampleGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+    function removeSampleImage(id) { sampleImages = sampleImages.filter(x => x.id !== id); renderSampleGallery(); showToast('Đã xóa ảnh mẫu'); }
+    function renderSampleGallery() {
+      const el = document.getElementById('sampleGallery');
+      if (!sampleImages.length) { el.innerHTML = '<div class="item-meta">Chưa tải ảnh mẫu nào (không bắt buộc để chạy bài thử).</div>'; return; }
+      el.innerHTML = sampleImages.map(img => `
+        <div class="sample-item">
+          <button class="sample-del" type="button" onclick="removeSampleImage('${img.id}')">✕</button>
+          <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" />
+          <div class="sample-name">${escapeHtml(img.name)}</div>
+          <div class="sample-swatch"><span class="swatch-dot" style="background:${img.hex}"></span>Màu TB: ${img.hex}</div>
+        </div>
+      `).join('');
+    }
+    renderSampleGallery();
+
+    function generatePrompt() {
+      const code = document.getElementById('classCode').value.trim() || 'CN-T01';
+      const pages = Math.max(1, parseInt(document.getElementById('targetPages').value || '5', 10));
+      const mins = document.getElementById('customDuration').value || '30';
+      const style = document.getElementById('visualStyle').value;
+      const audience = document.getElementById('studentAudience').value.trim() || 'Người mới bắt đầu';
+      const level = document.getElementById('studentLevel').value;
+      const goal = document.getElementById('goal').value.trim() || 'Mùa xuân & từ vựng cơ bản';
+      const extra = document.getElementById('naturalPrompt').value.trim();
+      const swatches = sampleImages.map(i => `${i.name}(${i.hex})`).join(', ');
+
+      document.getElementById('promptOutput').value =
+`Tạo mảng JSON đúng ${pages} trang cho giáo trình tiếng Trung (${mins} phút, lớp ${code}, học viên: ${audience}, trình độ: ${level}, chủ đề: ${goal}).
+Phong cách minh họa: ${style}. ${swatches ? `Màu tham chiếu từ ảnh mẫu (không chèn ảnh gốc): ${swatches}. ` : ''}${extra ? `Lưu ý: ${extra}. ` : ''}
+Mỗi trang gồm: page, kind (cover|intro|vocab|dialogue|summary), title, objective, hanzi, pinyin, meaning, body, imagePrompt (mô tả ảnh riêng cho từng trang, không trùng nhau), teacherNote.`;
+
+      document.getElementById('previewPageNum').value = pages;
+      showToast(`Đã tạo prompt ${pages} trang`);
+    }
+
+    function buildCurriculumDraft(customPages) {
+      const pages = Math.max(1, parseInt(customPages || document.getElementById('previewPageNum').value || '5', 10));
+      const style = document.getElementById('visualStyle').value;
+      const goal = document.getElementById('goal').value.trim() || 'Mùa xuân & từ vựng cơ bản';
+      const arr = [];
+
+      for (let p = 1; p <= pages; p++) {
+        if (p === 1) {
+          arr.push({
+            page: 1, kind: 'cover',
+            title: 'Trang 1 — Bìa: Mùa xuân & Từ vựng cơ bản',
+            objective: 'Tạo ấn tượng đầu tiên và định vị chủ đề buổi học.',
+            hanzi: '春暖花开', pinyin: 'chūn nuǎn huā kāi', meaning: 'Xuân ấm hoa nở',
+            body: `Chủ đề: ${goal}\nĐối tượng: ${document.getElementById('studentAudience').value.trim() || 'Người mới bắt đầu'}\nThời lượng: ${document.getElementById('customDuration').value || 30} phút`,
+            imagePrompt: `${style}, bìa giáo trình tiếng Trung chủ đề mùa xuân, hoa đào và nắng ấm, bố cục sạch`,
+            teacherNote: '[GV] Chào hỏi tự nhiên, giới thiệu mục tiêu buổi học.'
+          });
+        } else if (p === 2) {
+          arr.push({
+            page: 2, kind: 'intro',
+            title: 'Trang 2 — Giới thiệu mục tiêu & Tình huống',
+            objective: 'Giúp học viên biết trước sẽ làm được gì sau 30 phút.',
+            hanzi: '目标', pinyin: 'mù biāo', meaning: 'Mục tiêu học tập',
+            body: '• Nhận diện và đọc đúng chữ Hán liên quan mùa xuân & nấu nướng\n• Ghép từ thành câu ngắn trong tình huống đời sống\n• Không nhồi nhét quá nhiều từ mới',
+            imagePrompt: `${style}, bảng mục tiêu học tập trực quan với biểu tượng đồng hồ 30 phút và bản đồ tình huống`,
+            teacherNote: '[GV] Hỏi nhẹ nhàng xem học viên đã từng thấy chữ Hán chưa.'
+          });
+        } else if (p === pages && pages > 2) {
+          arr.push({
+            page: p, kind: 'summary',
+            title: `Trang ${p} — Tổng kết & Bài tập vận dụng`,
+            objective: 'Kiểm tra ghi nhớ thực tế và gợi ý bước tiếp theo.',
+            hanzi: '复习', pinyin: 'fù xí', meaning: 'Ôn tập & Củng cố',
+            body: '• Nối từ: 春 (mùa xuân) — 煮 (nấu)\n• Bài tập: Đặt 1 câu có 春 hoặc 煮\n• Đáp án [GV]: 春天煮茶 (chūntiān zhǔ chá) — Mùa xuân nấu trà.',
+            imagePrompt: `${style}, thẻ tổng kết kiến thức với dấu tích hoàn thành và sổ tay ghi chú`,
+            teacherNote: '[GV] Chỉ ghi nhận điểm mạnh quan sát được, không ép đăng ký.'
+          });
+        } else {
+          const item = VOCAB_BANK[(p - 3) % VOCAB_BANK.length];
+          const isDialogue = p % 5 === 0 && pages >= 6;
+          arr.push({
+            page: p,
+            kind: isDialogue ? 'dialogue' : 'vocab',
+            title: isDialogue ? `Trang ${p} — Hội thoại thực tế: ${item[2]}` : `Trang ${p} — Chữ ${item[0]} (${item[1]})`,
+            objective: `Ghi nhớ "${item[0]}" (${item[1]} — ${item[2]}) qua liên tưởng trực quan.`,
+            hanzi: item[0], pinyin: item[1], meaning: item[2],
+            body: `Ví dụ: ${item[3]}\nMẹo liên tưởng: ${item[4]}.`,
+            imagePrompt: `${style}, ${item[4]}, chữ Hán ${item[0]} nổi bật hài hòa, không watermark`,
+            teacherNote: `[GV] Làm mẫu thanh điệu "${item[1]}" 2 lần rồi cho học viên lặp lại.`
+          });
+        }
+      }
+
+      document.getElementById('previewPageNum').value = pages;
+      document.getElementById('targetPages').value = pages;
+      document.getElementById('teacherContent').value = JSON.stringify(arr, null, 2);
+      renderPdfPreview();
+      showToast(`Đã dựng ${pages} trang có nội dung & minh họa riêng`);
+    }
+
+    function loadSpring5Demo() {
+      document.getElementById('lessonTitle').value = 'Mùa xuân & Từ vựng cơ bản (5 trang)';
+      document.getElementById('goal').value = 'Mùa xuân & từ vựng cơ bản (春, 煮, 花)';
+      buildCurriculumDraft(5);
+      setSubPane('sub-editor');
+    }
+
+    function tryParsePages(raw) {
+      if (!raw) return null;
+      const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      if (cleaned.startsWith('[')) {
+        try { const arr = JSON.parse(cleaned); if (Array.isArray(arr) && arr.length) return arr; } catch {}
+      }
+      if (raw.includes('---TRANG---')) {
+        return raw.split(/---TRANG---/i).map((blk, i) => {
+          const lines = blk.trim().split('\n').filter(Boolean);
+          return { page: i + 1, kind: 'vocab', title: lines[0] || `Trang ${i + 1}`, body: lines.slice(1).join('\n') || lines[0] || '' };
+        });
+      }
+      return null;
+    }
+
+    function buildPageSvg(kind, pageNum, hanzi) {
+      const tag = (hanzi || '春').slice(0, 2);
+      if (kind === 'cover') {
+        return `<svg viewBox="0 0 280 140"><rect width="280" height="140" rx="10" fill="#FFFDF7"/><circle cx="140" cy="62" r="38" fill="#E53935"/><circle cx="205" cy="36" r="14" fill="#FFD966"/><text x="140" y="73" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFDF7">${escapeHtml(tag)}</text><text x="140" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#292929">Bìa • Trang ${pageNum}</text></svg>`;
+      }
+      if (kind === 'intro') {
+        return `<svg viewBox="0 0 280 140"><rect width="280" height="140" rx="10" fill="#FFFDF7"/><rect x="40" y="26" width="200" height="72" rx="12" fill="#eef7e3" stroke="#558b2f" stroke-width="2"/><text x="140" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="#558b2f">${escapeHtml(tag)}</text><text x="140" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#292929">Mục tiêu • Trang ${pageNum}</text></svg>`;
+      }
+      if (kind === 'summary') {
+        return `<svg viewBox="0 0 280 140"><rect width="280" height="140" rx="10" fill="#FFFDF7"/><rect x="45" y="26" width="190" height="72" rx="12" fill="#8BC34A"/><text x="140" y="72" text-anchor="middle" font-size="24" font-weight="800" fill="#292929">✓ ${escapeHtml(tag)}</text><text x="140" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#292929">Tổng kết • Trang ${pageNum}</text></svg>`;
+      }
+      const fill = pageNum % 2 === 0 ? '#FFD966' : '#fff6f5';
+      return `<svg viewBox="0 0 280 140"><rect width="280" height="140" rx="10" fill="#FFFDF7"/><polygon points="140,18 228,68 192,108 88,108 52,68" fill="${fill}" stroke="#E53935" stroke-width="2.5"/><text x="140" y="76" text-anchor="middle" font-size="34" font-weight="800" fill="#E53935">${escapeHtml(tag)}</text><text x="140" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#292929">Minh họa riêng • Trang ${pageNum}</text></svg>`;
+    }
+
+    function normalizePages() {
+      const mode = document.getElementById('pdfMode').value;
+      const raw = document.getElementById('teacherContent').value.trim();
+      const parsed = tryParsePages(raw) || [];
+      return parsed.map((p, idx) => {
+        const bodyRaw = String(p.body || '').trim();
+        const noteRaw = String(p.teacherNote || '').trim();
+        const body = mode === 'student' ? bodyRaw.split('\n').filter(l => !/(\[GV\]|học phí|hoa hồng|lương)/i.test(l)).join('\n').trim() : bodyRaw;
+        const note = mode === 'student' ? '' : noteRaw;
+        const hasRealContent = !!(p.title || p.hanzi || body);
+        return {
+          page: idx + 1,
+          kind: p.kind || 'vocab',
+          title: p.title || `Trang ${idx + 1}`,
+          objective: p.objective || '',
+          hanzi: p.hanzi || '',
+          pinyin: p.pinyin || '',
+          meaning: p.meaning || '',
+          body,
+          imagePrompt: p.imagePrompt || '',
+          note,
+          hasRealContent
+        };
+      });
+    }
+
+    function buildPdfPagesHtml() {
+      const mode = document.getElementById('pdfMode').value;
+      const title = document.getElementById('lessonTitle').value.trim() || 'Giáo trình tiếng Trung';
+      const code = document.getElementById('classCode').value.trim() || 'CN-T01';
+      const targetPages = Math.max(1, parseInt(document.getElementById('previewPageNum').value || '5', 10));
+      const pages = normalizePages();
+      const total = pages.length;
+
+      const html = pages.map(p => `
+        <div class="pdf-page">
+          <div>
+            <div class="pdf-cover">
+              <div>
+                <div style="font-size:17px;font-weight:800;color:#E53935;">GLOBAL LEARNING AI</div>
+                <div style="font-size:11px;color:#558b2f;font-weight:800;">中文智能教学 • ${mode === 'teacher' ? 'TÀI LIỆU GIÁO VIÊN' : 'TÀI LIỆU HỌC VIÊN'}</div>
+                <div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(title)}</div>
+              </div>
+              <div style="text-align:right;font-size:12px;">
+                <div><strong>Mã lớp:</strong> ${escapeHtml(code)}</div>
+                <div>${new Date().toLocaleDateString('vi-VN')}</div>
+              </div>
+            </div>
+            ${p.objective ? `<div class="obj-pill">Mục tiêu trang: ${escapeHtml(p.objective)}</div>` : ''}
+            <div class="pdf-hero-grid">
+              <div class="pdf-scene-box">${buildPageSvg(p.kind, p.page, p.hanzi)}</div>
+              <div class="vocab-focus-card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:center;">
+                <div class="hanzi-big">${escapeHtml(p.hanzi || '—')}</div>
+                ${p.pinyin ? `<div class="pinyin-txt">${escapeHtml(p.pinyin)}</div>` : ''}
+                ${p.meaning ? `<div class="meaning-txt">${escapeHtml(p.meaning)}</div>` : ''}
+              </div>
+            </div>
+            <div class="pdf-sec-title">${escapeHtml(p.title)}</div>
+            <div class="pdf-body-text">${escapeHtml(p.body || '(Thiếu nội dung)')}</div>
+            ${p.imagePrompt ? `<div class="img-prompt-box"><strong>Prompt ảnh riêng trang ${p.page} (AI ngoài):</strong> ${escapeHtml(p.imagePrompt)}</div>` : ''}
+            ${p.note ? `<div class="notice" style="margin-top:10px;">${escapeHtml(p.note)}</div>` : ''}
+          </div>
+          <div class="pdf-footer">
+            <span>Smart Teaching. Meaningful Learning. Global Growth.</span>
+            <span>Trang ${p.page} / ${total}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const emptyPages = pages.filter(x => !x.hasRealContent).length;
+      return { html, total, targetPages, emptyPages };
+    }
+
+    function renderPdfPreview() {
+      const res = buildPdfPagesHtml();
+      document.getElementById('livePreviewMeta').textContent =
+        `Trang có nội dung: ${res.total} / Mục tiêu: ${res.targetPages} | Trang rỗng: ${res.emptyPages}`;
+      const banner = document.getElementById('pageAuditBanner');
+      if (res.total === 0) {
+        banner.className = 'notice warn';
+        banner.textContent = 'Chưa có trang nào. Bấm "Nạp bài thử 5 trang" hoặc "Dựng đủ N trang".';
+      } else if (res.emptyPages > 0) {
+        banner.className = 'notice warn';
+        banner.textContent = `Phát hiện ${res.emptyPages} trang trống — đã chặn xuất PDF.`;
+      } else if (res.total !== res.targetPages) {
+        banner.className = 'notice warn';
+        banner.textContent = `Số trang thực tế (${res.total}) chưa bằng mục tiêu (${res.targetPages}).`;
+      } else {
+        banner.className = 'notice ok';
+        banner.textContent = `Đủ ${res.total}/${res.targetPages} trang có nội dung & minh họa riêng, sẵn sàng xuất PDF.`;
+      }
+      document.getElementById('livePreviewBox').innerHTML = res.total ? res.html : '<div class="item-meta">Chưa có trang nào.</div>';
+    }
+
+    function exportPDF() {
+      const res = buildPdfPagesHtml();
+      if (res.total === 0) return showToast('Lỗi: không có nội dung để xuất PDF.');
+      if (res.emptyPages > 0) return showToast(`Lỗi: có ${res.emptyPages} trang trống.`);
+      if (res.total !== res.targetPages) return showToast(`Chưa đạt ${res.targetPages} trang (hiện có ${res.total}).`);
+      document.getElementById('printArea').innerHTML = res.html;
+      window.print();
+    }
+
+    async function saveLesson() {
+      const title = document.getElementById('lessonTitle').value.trim() || 'Giáo trình tiếng Trung';
+      const classCode = document.getElementById('classCode').value.trim() || 'CN-T01';
+      const record = {
+        id: editingLessonId || 'L_' + Date.now(),
+        title, classCode,
+        targetPages: parseInt(document.getElementById('previewPageNum').value || '5', 10),
+        teacherContent: document.getElementById('teacherContent').value,
+        prompt: document.getElementById('promptOutput').value,
+        sampleImages,
+        updatedAt: new Date().toLocaleString('vi-VN')
+      };
+      await StorageRepo.put(STORE_LESSONS, record);
+      editingLessonId = record.id;
+      showToast('Đã lưu giáo trình');
+    }
+
+    function renderLessons() {
+      const q = (document.getElementById('searchLesson').value || '').toLowerCase();
+      const list = cacheLessons.filter(x => `${x.title} ${x.classCode} ${x.teacherContent || ''}`.toLowerCase().includes(q));
+      document.getElementById('lessonList').innerHTML = list.length ? list.map(x => `
+        <div class="list-item">
+          <div class="item-title">${escapeHtml(x.title)}</div>
+          <div class="item-meta">Lớp: <strong>${escapeHtml(x.classCode)}</strong> • ${x.targetPages || '—'} trang • ${escapeHtml(x.updatedAt)}</div>
+          <div class="btn-row">
+            <button class="btn-outline btn-sm" onclick="loadLesson('${x.id}')">✏️ Mở</button>
+            <button class="btn-danger btn-sm" onclick="deleteLesson('${x.id}')">🗑️ Xóa</button>
+          </div>
+        </div>`).join('') : '<div class="item-meta">Chưa có giáo trình.</div>';
+    }
+
+    function loadLesson(id) {
+      const x = cacheLessons.find(i => i.id === id);
+      if (!x) return;
+      editingLessonId = x.id;
+      document.getElementById('classCode').value = x.classCode || '';
+      document.getElementById('lessonTitle').value = x.title || '';
+      document.getElementById('targetPages').value = x.targetPages || 5;
+      document.getElementById('previewPageNum').value = x.targetPages || 5;
+      document.getElementById('teacherContent').value = x.teacherContent || '';
+      document.getElementById('promptOutput').value = x.prompt || '';
+      sampleImages = Array.isArray(x.sampleImages) ? x.sampleImages : [];
+      renderSampleGallery();
+      document.querySelector('[data-target="sec-create"]').click();
+      setSubPane('sub-editor');
+    }
+
+    async function deleteLesson(id) { if (confirm('Xóa giáo trình này?')) { await StorageRepo.remove(STORE_LESSONS, id); renderLessons(); } }
+
+    async function saveMeetLink(fromPicker, forcedCode) {
+      const raw = document.getElementById('meetInput').value.trim();
+      const match = raw.match(/https?:\/\/meet\.google\.com\/[a-z0-9-]+/i);
+      const url = fromPicker ? pendingMeetUrl : (match ? match[0] : null);
+      if (!url) return showToast('Không tìm thấy link Meet hợp lệ!');
+      const code = (forcedCode || document.getElementById('meetClassCode').value).trim().toUpperCase();
+      if (!code) { pendingMeetUrl = url; openPickerModal(); return; }
+      await StorageRepo.put(STORE_MEETS, { code, url, note: document.getElementById('meetNote').value.trim(), updatedAt: new Date().toLocaleString('vi-VN') });
+      document.getElementById('meetInput').value = '';
+      pendingMeetUrl = null;
+      renderMeets();
+      showToast(`Đã lưu link Meet cho ${code}`);
+    }
+    function openPickerModal() {
+      const sel = document.getElementById('pickerSelect');
+      const codes = [...new Set([...cacheMeets.map(m => m.code), ...cacheLessons.map(l => (l.classCode || '').toUpperCase()).filter(Boolean)])];
+      sel.innerHTML = codes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      document.getElementById('classPickerModal').classList.add('open');
+    }
+    function closePickerModal() { document.getElementById('classPickerModal').classList.remove('open'); }
+    async function confirmPickerClass() {
+      const code = document.getElementById('pickerCustomCode').value.trim() || document.getElementById('pickerSelect').value;
+      if (!code) return showToast('Chọn hoặc nhập mã lớp!');
+      document.getElementById('meetClassCode').value = code.toUpperCase();
+      closePickerModal();
+      await saveMeetLink(true, code);
+    }
+    function renderMeets() {
+      document.getElementById('meetList').innerHTML = cacheMeets.length ? cacheMeets.map(x => `
+        <div class="list-item">
+          <div class="item-title">Lớp: ${escapeHtml(x.code)}</div>
+          <div class="item-meta">${escapeHtml(x.url)}</div>
+          <div class="btn-row">
+            <a class="btn-link btn-green btn-sm" href="${escapeHtml(x.url)}" target="_blank" rel="noopener">🚀 Mở</a>
+            <button class="btn-danger btn-sm" onclick="deleteMeet('${escapeHtml(x.code)}')">🗑️ Xóa</button>
+          </div>
+        </div>`).join('') : '<div class="item-meta">Chưa có link Meet.</div>';
+    }
+    async function deleteMeet(code) { if (confirm(`Xóa link ${code}?`)) { await StorageRepo.remove(STORE_MEETS, code); renderMeets(); } }
+
+    const OBJECTIONS = {
+      think: 'Cân nhắc lịch học phù hợp, không ép chốt.',
+      talent: 'Phát âm cần lặp lại đều, không phụ thuộc năng khiếu.',
+      busy: 'Chia khung ngắn 30–45 phút.',
+      time: 'Chia mục tiêu theo từng chặng nhỏ.',
+      fee: 'Chuyển bộ phận tư vấn gửi bảng rõ ràng.',
+      notready: 'Buổi làm quen tới đây là tốt rồi.'
+    };
+    function renderObjection() { document.getElementById('objectionBox').textContent = OBJECTIONS[document.getElementById('objectionSelect').value] || ''; }
+    renderObjection();
+
+    async function copyCenterReport() {
+      const txt = `Mã lớp: ${document.getElementById('repClass').value || 'N/A'} | Quan tâm: ${document.getElementById('repInterest').value}\nQuan sát: ${document.getElementById('repObs').value}\nĐề xuất: ${document.getElementById('repNext').value}`;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      showToast('Đã sao chép báo cáo');
+    }
+    function backupData() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ lessons: cacheLessons, meets: cacheMeets }, null, 2)], { type: 'application/json' }));
+      a.download = `global-learning-ai-${Date.now()}.json`;
+      a.click();
+    }
+    function restoreData(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        const d = JSON.parse(r.result);
+        for (const l of (d.lessons || [])) await StorageRepo.put(STORE_LESSONS, l);
+        for (const m of (d.meets || [])) await StorageRepo.put(STORE_MEETS, m);
+        renderLessons(); renderMeets(); showToast('Đã khôi phục');
+      };
+      r.readAsText(f);
+    }
+    async function clearAllData() { if (confirm('Xóa toàn bộ?')) { await StorageRepo.clearAll(); renderLessons(); renderMeets(); } }
+    function clearForm() {
+      ['classCode','studentAudience','goal','naturalPrompt','promptOutput','lessonTitle','teacherContent','batchRange'].forEach(id => document.getElementById(id).value = '');
+      sampleImages = []; editingLessonId = null; renderSampleGallery(); renderPdfPreview();
+    }
+    async function copyText(id, msg) { const v = document.getElementById(id).value.trim(); if (!v) return showToast('Chưa có nội dung!'); try { await navigator.clipboard.writeText(v); } catch {} showToast(msg); }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+    StorageRepo.init().then(() => {
+      renderLessons();
+      renderMeets();
+      buildCurriculumDraft(5);
+    });
+  </script>
+</body>
+</html>
